@@ -1,0 +1,164 @@
+---
+import { useTranslations, type Locale } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const homeHref = lang === 'en' ? '/en' : '/';
+const currentPath = Astro.url.pathname;
+
+const fiHref = currentPath.startsWith('/en')
+  ? currentPath.replace(/^\/en/, '') || '/'
+  : currentPath || '/';
+
+const enHref = currentPath.startsWith('/en')
+  ? currentPath
+  : `/en${currentPath === '/' ? '' : currentPath}`;
+---
+
+<header class="sticky top-0 z-40 border-b border-[#F6F2E9]/10 bg-[#2D3B26]/95 backdrop-blur-md transition-colors">
+  <div class="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-6 py-3.5 sm:px-10 lg:px-16">
+    <!-- Left Nav (Desktop): MENU, INFO -->
+    <nav aria-label="Primary Left" class="hidden items-center gap-7 md:flex md:flex-1">
+      <a
+        href="#menu"
+        class="text-xs font-semibold tracking-[0.16em] text-[#F6F2E9] transition-opacity hover:opacity-80"
+      >
+        {t.nav.menu}
+      </a>
+      <a
+        href="#info"
+        class="text-xs font-semibold tracking-[0.16em] text-[#F6F2E9] transition-opacity hover:opacity-80"
+      >
+        {t.nav.info}
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Toggle navigation"
+      class="inline-flex items-center justify-center rounded-full border border-[#F6F2E9]/30 p-2 text-[#F6F2E9] transition-colors hover:bg-[#F6F2E9]/10 md:hidden"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+
+    <!-- Centered Logo / Wordmark -->
+    <a
+      href={homeHref}
+      class="group flex items-center gap-2.5 text-center transition-opacity hover:opacity-85"
+    >
+      <svg
+        class="h-7 w-7 shrink-0 text-[#C4D1A4]"
+        viewBox="0 0 36 36"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M18 3C13.5 3 8.5 11.5 8.5 20.5C8.5 27.5 12.75 32.5 18 32.5C23.25 32.5 27.5 27.5 27.5 20.5C27.5 11.5 22.5 3 18 3Z"
+          fill="currentColor"
+          fill-opacity="0.2"
+          stroke="currentColor"
+          stroke-width="1.8"
+        />
+        <circle cx="18" cy="22" r="4.5" fill="currentColor" />
+      </svg>
+      <span class="font-serif text-base font-semibold tracking-[0.12em] text-[#F6F2E9] sm:text-lg">
+        THE AVOCADO CAFETERIA
+      </span>
+    </a>
+
+    <!-- Right Nav (Desktop): CONTACT + Language Switcher -->
+    <div class="flex items-center justify-end gap-6 md:flex-1">
+      <nav aria-label="Primary Right" class="hidden items-center md:flex">
+        <a
+          href="#contact"
+          class="text-xs font-semibold tracking-[0.16em] text-[#F6F2E9] transition-opacity hover:opacity-80"
+        >
+          {t.nav.contact}
+        </a>
+      </nav>
+
+      <!-- Compact FI | EN Switcher -->
+      <div
+        class="inline-flex items-center rounded-full border border-[#F6F2E9]/30 bg-transparent px-1.5 py-1 text-[11px] font-semibold tracking-wider"
+        role="group"
+        aria-label="Language switcher"
+      >
+        <a
+          href={fiHref}
+          hreflang="fi"
+          class:list={[
+            'rounded-full px-2 py-0.5 transition-colors',
+            lang === 'fi'
+              ? 'bg-[#F6F2E9] text-[#2D3B26]'
+              : 'text-[#F6F2E9]/80 hover:text-[#F6F2E9]'
+          ]}
+        >
+          FI
+        </a>
+        <span class="px-0.5 text-[#F6F2E9]/35" aria-hidden="true">|</span>
+        <a
+          href={enHref}
+          hreflang="en"
+          class:list={[
+            'rounded-full px-2 py-0.5 transition-colors',
+            lang === 'en'
+              ? 'bg-[#F6F2E9] text-[#2D3B26]'
+              : 'text-[#F6F2E9]/80 hover:text-[#F6F2E9]'
+          ]}
+        >
+          EN
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <nav
+    id="mobile-nav-drawer"
+    aria-label="Mobile Navigation"
+    class="hidden border-t border-[#F6F2E9]/10 bg-[#2D3B26] px-6 py-4 md:hidden"
+  >
+    <div class="flex flex-col gap-3 text-center">
+      <a href="#menu" class="mobile-nav-link py-1.5 text-xs font-semibold tracking-[0.16em] text-[#F6F2E9]">
+        {t.nav.menu}
+      </a>
+      <a href="#info" class="mobile-nav-link py-1.5 text-xs font-semibold tracking-[0.16em] text-[#F6F2E9]">
+        {t.nav.info}
+      </a>
+      <a href="#contact" class="mobile-nav-link py-1.5 text-xs font-semibold tracking-[0.16em] text-[#F6F2E9]">
+        {t.nav.contact}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden');
+      toggleBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    drawer.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        drawer.classList.add('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

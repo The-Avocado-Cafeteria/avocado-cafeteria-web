@@ -1,0 +1,66 @@
+{
+  "name": "The Avocado Cafeteria",
+  "taglineFi": "Tuoretta avokadoa jokaiseen päivään.",
+  "taglineEn": "Fresh avocado for every day.",
+  "address": "Fredikanterasi 1, 00520 Helsinki",
+  "locationNoteFi": "Mall Of Tripla - Pasila, 2. kerros",
+  "locationNoteEn": "Mall Of Tripla - Pasila, 2nd floor",
+  "hoursWeekday": "10:00–20:00",
+  "hoursSaturday": "11:00–20:00",
+  "hoursSunday": "11:00–18:00",
+  "lounasHoursFi": "Ma–Pe 10:00–15:00",
+  "lounasHoursEn": "Mon–Fri 10:00–15:00",
+  "kitchenNoticeFi": "Keittiö sulkeutuu 15 minuuttia ennen sulkemisaikaa",
+  "kitchenNoticeEn": "Kitchen closes 15 minutes before closing time",
+  "holidayNoticeFi": "",
+  "holidayNoticeEn": "",
+  "contactName": "Chau Pham",
+  "contactPhone": "0402170620",
+  "contactEmail": "",
+  "allergyNoticeFi": "Annos voi sisältää soijakastiketta, teriyaki-kastiketta ja majoneesia. Ilmoitathan mahdollisista allergioista ennen tilaamista. Gluteenittomia ja vegaanisia vaihtoehtoja saatavilla pyydettäessä.",
+  "allergyNoticeEn": "Dishes may contain soy sauce, teriyaki sauce, and mayonnaise. Please inform us of any allergies before ordering. Gluten-free and vegan options are available upon request.",
+  "extraProteinLounas": "+4,00 €",
+  "extraProteinRegular": "+5,00 €",
+  "extraAvocadoLounas": "+2,50 €",
+  "extraAvocadoRegular": "+3,00 €",
+  "kidsMenuLounas": "10,00 €",
+  "kidsMenuRegular": "12,00 €",
+  "proteinOptions": [
+    {
+      "nameFi": "Raaka lohi",
+      "nameEn": "Raw salmon"
+    },
+    {
+      "nameFi": "Puolikypsä lohi",
+      "nameEn": "Seared salmon"
+    },
+    {
+      "nameFi": "Kypsä lohi",
+      "nameEn": "Cooked salmon"
+    },
+    {
+      "nameFi": "Katkarapu",
+      "nameEn": "Shrimp"
+    },
+    {
+      "nameFi": "Kana",
+      "nameEn": "Chicken"
+    },
+    {
+      "nameFi": "Naudanliha",
+      "nameEn": "Beef"
+    },
+    {
+      "nameFi": "Kananmuna",
+      "nameEn": "Egg"
+    },
+    {
+      "nameFi": "Tofu",
+      "nameEn": "Tofu"
+    },
+    {
+      "nameFi": "Nyhtökaura",
+      "nameEn": "Pulled oats"
+    }
+  ]
+}

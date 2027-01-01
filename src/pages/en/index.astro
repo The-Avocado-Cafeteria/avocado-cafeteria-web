@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LandingPage from '../../components/LandingPage.astro';
+import { getSiteInfo, getMenuMain, getMenuSandwiches, getMenuDrinks } from '../../lib/cms';
+
+const [siteInfo, menuMain, menuSandwiches, menuDrinks] = await Promise.all([
+  getSiteInfo(),
+  getMenuMain(),
+  getMenuSandwiches(),
+  getMenuDrinks()
+]);
+---
+
+<BaseLayout
+  lang="en"
+  title={`${siteInfo.name} — Mall Of Tripla, Pasila`}
+  description={`${siteInfo.taglineEn} ${siteInfo.locationNoteEn}, ${siteInfo.address}.`}
+  siteInfo={siteInfo}
+>
+  <LandingPage
+    lang="en"
+    siteInfo={siteInfo}
+    menuMain={menuMain}
+    menuSandwiches={menuSandwiches}
+    menuDrinks={menuDrinks}
+  />
+</BaseLayout>

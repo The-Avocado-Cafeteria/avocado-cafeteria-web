@@ -1,0 +1,12 @@
+{
+  "title": "Sushi Burrito",
+  "titleEn": "Sushi Burrito",
+  "lounasPrice": "12,90 €",
+  "regularPrice": "13,50 €",
+  "isAvailable": true,
+  "isHot": false,
+  "dietaryTags": [],
+  "descriptionFi": "Sushinori, Riisi, Valitsemasi proteiini, Avocado, Kurkku, Punakaali, Mango, Majoneesi, Soijakastike, Teriyaki.",
+  "descriptionEn": "Sushi nori, rice, your choice of protein, avocado, cucumber, red cabbage, mango, mayonnaise, soy sauce, teriyaki.",
+  "order": 110
+}

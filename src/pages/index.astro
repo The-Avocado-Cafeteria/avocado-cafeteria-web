@@ -1,16 +1,27 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandingPage from '../components/LandingPage.astro';
+import { getSiteInfo, getMenuMain, getMenuSandwiches, getMenuDrinks } from '../lib/cms';
+
+const [siteInfo, menuMain, menuSandwiches, menuDrinks] = await Promise.all([
+  getSiteInfo(),
+  getMenuMain(),
+  getMenuSandwiches(),
+  getMenuDrinks()
+]);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  lang="fi"
+  title={`${siteInfo.name} — Mall Of Tripla, Pasila`}
+  description={`${siteInfo.taglineFi} ${siteInfo.locationNoteFi}, ${siteInfo.address}.`}
+  siteInfo={siteInfo}
+>
+  <LandingPage
+    lang="fi"
+    siteInfo={siteInfo}
+    menuMain={menuMain}
+    menuSandwiches={menuSandwiches}
+    menuDrinks={menuDrinks}
+  />
+</BaseLayout>

@@ -1,0 +1,12 @@
+{
+  "title": "Vegaaninen mango-guacamoleleipä",
+  "titleEn": "Vegan Mango Guacamole Toast",
+  "price": "6,50 €",
+  "isAvailable": true,
+  "dietaryTags": [
+    "vegan"
+  ],
+  "descriptionFi": "Guacamolea, mangoa, salaattia, kurkkua, tomaattia ja rucolaa.",
+  "descriptionEn": "Guacamole, mango, lettuce, cucumber, tomato, and arugula.",
+  "order": 40
+}
