@@ -25,6 +25,13 @@ const locationNote = lang === 'en' ? siteInfo.locationNoteEn : siteInfo.location
 const lounasHours = lang === 'en' ? siteInfo.lounasHoursEn : siteInfo.lounasHoursFi;
 const kitchenNotice = lang === 'en' ? siteInfo.kitchenNoticeEn : siteInfo.kitchenNoticeFi;
 
+const heroHeadline =
+  (lang === 'en' ? siteInfo.heroTitleEn : siteInfo.heroTitleFi).trim() || t.hero.headline;
+const founderHeading =
+  (lang === 'en' ? siteInfo.founderTitleEn : siteInfo.founderTitleFi).trim() || t.founder.heading;
+const founderStory =
+  (lang === 'en' ? siteInfo.founderBodyEn : siteInfo.founderBodyFi).trim() || t.founder.story;
+
 const minLounasPrice = getLowestPrice(menuMain.map((m) => m.lounasPrice)) ?? '9,90 €';
 const minRegularPrice = getLowestPrice(menuMain.map((m) => m.regularPrice)) ?? '9,99 €';
 const minSandwichPrice = getLowestPrice(menuSandwiches.map((s) => s.price)) ?? '6,50 €';
@@ -54,7 +61,7 @@ const mapsUrl =
       </p>
 
       <h1 class="hero-animate-2 mt-4 font-serif text-4xl leading-[1.08] font-medium italic text-[#2D3B26] sm:text-5xl lg:text-6xl">
-        {t.hero.headline}
+        {heroHeadline}
       </h1>
 
       <p class="hero-animate-2 mt-5 max-w-lg text-sm leading-relaxed text-[#2D3B26]/80 sm:text-base">
@@ -110,27 +117,35 @@ const mapsUrl =
       </svg>
 
       <!-- Circular Hero Bowl Frame -->
-      <div class="hero-bowl-float relative aspect-square w-72 rounded-full border border-[#636B4E]/25 bg-[#EDE6D6] p-4 shadow-xl sm:w-92 lg:w-[24rem]">
-        <div class="flex h-full w-full flex-col items-center justify-center rounded-full border border-dashed border-[#636B4E]/40 bg-gradient-to-br from-[#FAF7F0] via-[#F2EBD9] to-[#E5DEC9] p-8 text-center">
-          <svg
-            class="h-20 w-20 text-[#1F4A38]/75"
-            viewBox="0 0 80 80"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <circle cx="40" cy="40" r="30" stroke-opacity="0.35" />
-            <path d="M40 16C33 16 26 28 26 41C26 51 32 58 40 58C48 58 54 51 54 41C54 28 47 16 40 16Z" fill="#636B4E" fill-opacity="0.18" />
-            <circle cx="40" cy="43" r="6.5" fill="#1F4A38" fill-opacity="0.7" />
-          </svg>
-          <p class="mt-4 font-serif text-xl italic text-[#1F4A38]">
-            Signature Avocado Poke Bowl
-          </p>
-          <p class="mt-1 text-xs tracking-widest text-[#636B4E] uppercase">
-            Mall of Tripla · Helsinki
-          </p>
-        </div>
+      <div class="hero-bowl-float relative aspect-square w-72 overflow-hidden rounded-full border border-[#636B4E]/25 bg-[#EDE6D6] p-4 shadow-xl sm:w-92 lg:w-[24rem]">
+        {siteInfo.heroImage ? (
+          <img
+            src={siteInfo.heroImage}
+            alt="The Avocado Cafeteria signature bowl"
+            class="h-full w-full rounded-full object-cover"
+          />
+        ) : (
+          <div class="flex h-full w-full flex-col items-center justify-center rounded-full border border-dashed border-[#636B4E]/40 bg-gradient-to-br from-[#FAF7F0] via-[#F2EBD9] to-[#E5DEC9] p-8 text-center">
+            <svg
+              class="h-20 w-20 text-[#1F4A38]/75"
+              viewBox="0 0 80 80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <circle cx="40" cy="40" r="30" stroke-opacity="0.35" />
+              <path d="M40 16C33 16 26 28 26 41C26 51 32 58 40 58C48 58 54 51 54 41C54 28 47 16 40 16Z" fill="#636B4E" fill-opacity="0.18" />
+              <circle cx="40" cy="43" r="6.5" fill="#1F4A38" fill-opacity="0.7" />
+            </svg>
+            <p class="mt-4 font-serif text-xl italic text-[#1F4A38]">
+              Signature Avocado Poke Bowl
+            </p>
+            <p class="mt-1 text-xs tracking-widest text-[#636B4E] uppercase">
+              Mall of Tripla · Helsinki
+            </p>
+          </div>
+        )}
       </div>
     </div>
   </div>
@@ -153,17 +168,26 @@ const mapsUrl =
       <!-- Card 1: Lounas -->
       <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-[#2D3B26]/10 bg-[#F1EBE0] transition-all hover:-translate-y-1 hover:shadow-lg">
         <!-- Edge-to-edge top image/placeholder -->
-        <div class="flex aspect-[4/3] w-full items-center justify-center rounded-t-2xl bg-gradient-to-br from-[#E4DEC9] to-[#D4CEB6]">
-          <div class="text-center">
-            <svg class="mx-auto h-14 w-14 text-[#1F4A38]/75" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <circle cx="24" cy="24" r="16" />
-              <path d="M16 24c2.5-4 5-6 8-6s5.5 2 8 6" />
-              <circle cx="24" cy="27" r="3" fill="currentColor" fill-opacity="0.5" />
-            </svg>
-            <span class="mt-2 block text-[11px] font-semibold tracking-widest text-[#636B4E] uppercase">
-              {lounasHours}
-            </span>
-          </div>
+        <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#E4DEC9] to-[#D4CEB6]">
+          {siteInfo.lunchCardImage ? (
+            <img
+              src={siteInfo.lunchCardImage}
+              alt={t.tabs.lounas}
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <div class="text-center">
+              <svg class="mx-auto h-14 w-14 text-[#1F4A38]/75" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="24" cy="24" r="16" />
+                <path d="M16 24c2.5-4 5-6 8-6s5.5 2 8 6" />
+                <circle cx="24" cy="27" r="3" fill="currentColor" fill-opacity="0.5" />
+              </svg>
+              <span class="mt-2 block text-[11px] font-semibold tracking-widest text-[#636B4E] uppercase">
+                {lounasHours}
+              </span>
+            </div>
+          )}
         </div>
 
         <!-- Slanted overlapping cream body -->
@@ -201,16 +225,25 @@ const mapsUrl =
 
       <!-- Card 2: Regular Menu -->
       <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-[#2D3B26]/10 bg-[#F1EBE0] transition-all hover:-translate-y-1 hover:shadow-lg">
-        <div class="flex aspect-[4/3] w-full items-center justify-center rounded-t-2xl bg-gradient-to-br from-[#E4DEC9] to-[#D4CEB6]">
-          <div class="text-center">
-            <svg class="mx-auto h-14 w-14 text-[#1F4A38]/75" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M12 24h24a12 12 0 01-24 0z" />
-              <path d="M18 16c0-2 2-3 2-5M24 15c0-2 2-3 2-5M30 16c0-2 2-3 2-5" stroke-linecap="round" />
-            </svg>
-            <span class="mt-2 block text-[11px] font-semibold tracking-widest text-[#636B4E] uppercase">
-              {menuMain.length} {lang === 'en' ? 'dishes' : 'annosta'}
-            </span>
-          </div>
+        <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#E4DEC9] to-[#D4CEB6]">
+          {siteInfo.regularCardImage ? (
+            <img
+              src={siteInfo.regularCardImage}
+              alt={t.tabs.regular}
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <div class="text-center">
+              <svg class="mx-auto h-14 w-14 text-[#1F4A38]/75" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M12 24h24a12 12 0 01-24 0z" />
+                <path d="M18 16c0-2 2-3 2-5M24 15c0-2 2-3 2-5M30 16c0-2 2-3 2-5" stroke-linecap="round" />
+              </svg>
+              <span class="mt-2 block text-[11px] font-semibold tracking-widest text-[#636B4E] uppercase">
+                {menuMain.length} {lang === 'en' ? 'dishes' : 'annosta'}
+              </span>
+            </div>
+          )}
         </div>
 
         <div class="relative z-10 -mt-6 flex flex-1 flex-col justify-between bg-[#F1EBE0] px-6 pt-3 pb-6">
@@ -247,16 +280,25 @@ const mapsUrl =
 
       <!-- Card 3: Avocado Toasts & Bites (Avokadoleivät) -->
       <article class="reveal group flex flex-col overflow-hidden rounded-2xl border border-[#2D3B26]/10 bg-[#F1EBE0] transition-all hover:-translate-y-1 hover:shadow-lg">
-        <div class="flex aspect-[4/3] w-full items-center justify-center rounded-t-2xl bg-gradient-to-br from-[#E4DEC9] to-[#D4CEB6]">
-          <div class="text-center">
-            <svg class="mx-auto h-14 w-14 text-[#1F4A38]/75" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 28c0-7.5 6-13 14-13s14 5.5 14 13H10z" />
-              <path stroke-linecap="round" d="M12 33h24" />
-            </svg>
-            <span class="mt-2 block text-[11px] font-semibold tracking-widest text-[#636B4E] uppercase">
-              {menuSandwiches.length} {lang === 'en' ? 'items' : 'annosta'}
-            </span>
-          </div>
+        <div class="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-t-2xl bg-gradient-to-br from-[#E4DEC9] to-[#D4CEB6]">
+          {siteInfo.toastsCardImage ? (
+            <img
+              src={siteInfo.toastsCardImage}
+              alt={t.tabs.sandwiches}
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <div class="text-center">
+              <svg class="mx-auto h-14 w-14 text-[#1F4A38]/75" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 28c0-7.5 6-13 14-13s14 5.5 14 13H10z" />
+                <path stroke-linecap="round" d="M12 33h24" />
+              </svg>
+              <span class="mt-2 block text-[11px] font-semibold tracking-widest text-[#636B4E] uppercase">
+                {menuSandwiches.length} {lang === 'en' ? 'items' : 'annosta'}
+              </span>
+            </div>
+          )}
         </div>
 
         <div class="relative z-10 -mt-6 flex flex-1 flex-col justify-between bg-[#F1EBE0] px-6 pt-3 pb-6">
@@ -334,25 +376,34 @@ const mapsUrl =
     <div id="founder" class="grid grid-cols-1 items-center gap-12 md:grid-cols-12">
       <div class="reveal flex justify-center md:col-span-5">
         <div class="aspect-[3/4] w-72 overflow-hidden rounded-t-full border border-[#636B4E]/25 bg-[#EDE6D6] p-3 shadow-md sm:w-80">
-          <div class="flex h-full w-full flex-col items-center justify-center rounded-t-full border border-dashed border-[#636B4E]/35 bg-gradient-to-b from-[#FAF7F0] to-[#E7DFCC] p-6 text-center">
-            <svg
-              class="h-14 w-14 text-[#636B4E]/65"
-              viewBox="0 0 48 48"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.4"
-              aria-hidden="true"
-            >
-              <path d="M10 38h28M14 38V20a10 10 0 0120 0v18" />
-              <circle cx="24" cy="22" r="4" />
-            </svg>
-            <p class="mt-3 font-serif text-lg italic text-[#2D3B26]">
-              {siteInfo.name}
-            </p>
-            <p class="mt-1 text-[11px] tracking-widest text-[#636B4E] uppercase">
-              {locationNote}
-            </p>
-          </div>
+          {siteInfo.founderImage ? (
+            <img
+              src={siteInfo.founderImage}
+              alt="The Avocado Cafeteria interior"
+              class="h-full w-full rounded-t-full object-cover"
+              loading="lazy"
+            />
+          ) : (
+            <div class="flex h-full w-full flex-col items-center justify-center rounded-t-full border border-dashed border-[#636B4E]/35 bg-gradient-to-b from-[#FAF7F0] to-[#E7DFCC] p-6 text-center">
+              <svg
+                class="h-14 w-14 text-[#636B4E]/65"
+                viewBox="0 0 48 48"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+              >
+                <path d="M10 38h28M14 38V20a10 10 0 0120 0v18" />
+                <circle cx="24" cy="22" r="4" />
+              </svg>
+              <p class="mt-3 font-serif text-lg italic text-[#2D3B26]">
+                {siteInfo.name}
+              </p>
+              <p class="mt-1 text-[11px] tracking-widest text-[#636B4E] uppercase">
+                {locationNote}
+              </p>
+            </div>
+          )}
         </div>
       </div>
 
@@ -362,11 +413,11 @@ const mapsUrl =
         </p>
 
         <h2 class="mt-3 font-serif text-3xl leading-tight font-medium text-[#2D3B26] sm:text-4xl">
-          {t.founder.heading}
+          {founderHeading}
         </h2>
 
         <p class="mt-5 text-sm leading-relaxed text-[#2D3B26]/85 sm:text-base">
-          {t.founder.story}
+          {founderStory}
         </p>
 
         <div class="mt-7 flex items-center justify-between gap-6">

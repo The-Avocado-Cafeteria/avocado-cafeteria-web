@@ -1,6 +1,7 @@
 {
   "title": "Lohipihvi",
   "titleEn": "Salmon Patty",
+  "image": "/images/menu/lohipihvi/image.png",
   "lounasPrice": "12,99 €",
   "regularPrice": "13,99 €",
   "isAvailable": true,

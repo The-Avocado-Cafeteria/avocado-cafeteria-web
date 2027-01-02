@@ -1,6 +1,7 @@
 {
   "title": "Classic Poke Bowl",
   "titleEn": "Classic Poke Bowl",
+  "image": "/images/menu/classic-poke-bowl/image.png",
   "lounasPrice": "14,40 €",
   "regularPrice": "16,50 €",
   "isAvailable": true,

@@ -1,6 +1,7 @@
 {
   "title": "Kokonainen Avocado Burger",
   "titleEn": "Whole Avocado Burger",
+  "image": "/images/menu/kokonainen-avocado-burger/image.png",
   "lounasPrice": "14,90 €",
   "regularPrice": "16,99 €",
   "isAvailable": true,

@@ -1,6 +1,7 @@
 {
   "title": "Sushi Burrito",
   "titleEn": "Sushi Burrito",
+  "image": "/images/menu/sushi-burrito/image.png",
   "lounasPrice": "12,90 €",
   "regularPrice": "13,50 €",
   "isAvailable": true,
